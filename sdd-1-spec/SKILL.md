@@ -30,6 +30,7 @@ Se algo falhar, diga exatamente o que falta e **pergunte ao usuário** (`AskUser
 ## Passos
 
 1. **Ler o código relevante** sem checkout, a partir de `origin/master` (`git fetch` e `git show origin/master:<arquivo>`, `git grep` em `origin/master`). Registre a data do código lido no cabeçalho. Procure o que a entrega toca: telas, serviços, endpoints, campos, i18n, quem mais lê o que vai mudar. Descreva o resultado em "Estado atual", com arquivo e método reais.
+   - **Precedente.** Para cada comportamento novo que a issue pede (rota, campo, tela, forma de gravar, regra, texto), procure com `git grep` em `origin/master` se o sistema já faz algo equivalente. Registre em "Estado atual" o arquivo e o método encontrados, ou "sem precedente". Só conta como precedente o padrão vigente: código que o projeto trata como legado ou como exceção não vale.
 2. **Escrever a spec** no modelo, com estas regras:
    - **Objetivo, Escopo e requisitos descrevem comportamento observável.** Nome de classe, arquivo ou tecnologia só entra onde ancora o requisito (em Termos e Decisões). Como implementar fica para o plano.
    - **Todo requisito tem critério de aceite verificável.** "Rápido" não é critério; "o endpoint não faz consulta ao banco" é. Se ninguém deriva um teste do requisito, ele não é requisito.
@@ -40,6 +41,7 @@ Se algo falhar, diga exatamente o que falta e **pergunte ao usuário** (`AskUser
    - **Casos de borda** é seção própria: dado nulo ou vazio, valor acima do limite, dado legado, cliente desatualizado, falha de serviço externo, concorrência. Cada caso diz o comportamento esperado.
    - **Requisitos não funcionais** cobrem, quando se aplicam: caminho quente (ambiente, requisição, job), cache e defasagem do dado, bancos de dados suportados, migration, privacidade de dados (LGPD, GDPR), i18n, compatibilidade com clientes desatualizados (app móvel, agentes instalados), testes, **rollout** (ordem de deploy entre os serviços, dado já gravado antes da entrega, fallback) e **observabilidade** (o que é registrado em log ou métrica para saber se funciona em produção). Se não se aplica, não escreva "N/A": só omita.
    - **Decisão (D-nn)** é o que já foi decidido, com quem decidiu e o motivo. Quando a decisão não é óbvia e havia outro caminho plausível, registre em sub-item as **alternativas descartadas** e por que cada uma foi descartada. **Ponto em aberto (P-nn)** é o que falta decidir, com recomendação e quem decide.
+   - **Comportamento sem precedente é decisão, não suposição.** Quando a issue exige algo que o sistema ainda não faz de forma equivalente, abra um P-nn (ou, se o usuário já respondeu, um D-nn com as alternativas descartadas), com a recomendação de seguir o padrão mais próximo que existe. Não o implemente por conta própria.
    - Faça palpites razoáveis para lacunas pequenas e registre-os como decisão. Só abra P-nn para o que muda escopo, segurança, dado de cliente ou comportamento visível e não tem padrão razoável. Priorize escopo, depois segurança e privacidade, depois comportamento, depois detalhe técnico.
 3. **Autoverificação.** Releia a spec contra a lista abaixo, corrija e repita até passar (máximo 3 rodadas):
    - Nenhum requisito descreve implementação.
@@ -50,6 +52,7 @@ Se algo falhar, diga exatamente o que falta e **pergunte ao usuário** (`AskUser
    - Casos de borda relevantes estão cobertos, cada um com o comportamento esperado.
    - Rollout e observabilidade foram considerados (presentes, ou claramente sem efeito).
    - Decisão não óbvia traz as alternativas descartadas.
+   - Todo comportamento novo tem o precedente citado no "Estado atual", ou um D-nn ou P-nn que o assume como novo.
    - Todo P-nn tem recomendação e responsável.
    - Os termos têm um nome só em toda a spec.
    - Nada do que a issue pede ficou sem requisito.

@@ -16,6 +16,7 @@ Implementa `spec.md`. <Uma frase com a ordem das tarefas e o critério que as fe
 ### T1. <título>
 
 - **Fecha:** <RF-nn, RNF-nn, D-nn>.
+- **Segue:** <arquivo e método existentes que a tarefa repete, ou "sem precedente (D-nn)">.
 - **Depende de:** <T-n, ou "nada">.
 - **Arquivos:** <caminhos, marcando os novos>.
 - **O que fazer:**

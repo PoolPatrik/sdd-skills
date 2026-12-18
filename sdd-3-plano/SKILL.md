@@ -23,7 +23,8 @@ Produz `.claude/specs/<issue>/plano.md`. O plano diz como a spec será implement
 3. **Dividir em tarefas.** Regras:
    - Ordem da base para a ponta: dados e ambiente, serviço, endpoint, retirada do que sai, front, verificação.
    - Tarefa pequena: um assunto, um conjunto de arquivos que cabe em uma revisão. Duas tarefas não editam o mesmo arquivo sem dependência explícita entre elas.
-   - Cada tarefa tem **Fecha** (RF, RNF e D que ela cumpre), **Arquivos**, **O que fazer** e **Aceite**.
+   - Cada tarefa tem **Fecha** (RF, RNF e D que ela cumpre), **Segue**, **Arquivos**, **O que fazer** e **Aceite**.
+   - **Segue** diz qual padrão existente a tarefa repete: arquivo e método de `origin/master` (confirmados com `git grep`) que já fazem algo equivalente. Se não há equivalente, diz "sem precedente" e cita o D-nn da spec que o aprovou. Tarefa sem precedente e sem D-nn não entra no plano: a spec muda primeiro. Só conta como precedente o padrão vigente, não o legado.
    - **Aceite verificável**: um teste que falha se a regra for violada, um comando que passa, uma busca no código com resultado esperado. "Funciona" não é aceite.
    - **Aceite sem valor esperado:** se o critério da spec nomeia um comportamento mas não traz os valores, não invente. Abra um P-nn na spec com o responsável e recomendação (por exemplo, executar o cenário, confirmar os valores com o dev e só então gravar o teste), e diga em "Antes de começar" que ele bloqueia só o teste correspondente.
    - Dependências entre tarefas ficam explícitas ("Depende de: T2").
@@ -40,10 +41,12 @@ Produz `.claude/specs/<issue>/plano.md`. O plano diz como a spec será implement
    - Nenhuma tarefa é só de documentação.
    - Rollout e observabilidade da spec têm como ser conferidos.
    - Nenhuma decisão nova foi criada no plano.
+   - Toda tarefa tem Segue com um precedente que existe, ou "sem precedente" com o D-nn que o aprovou.
 
 ## O que não fazer
 
 - Não escrever código.
+- Não introduzir padrão sem precedente que a spec não tenha decidido.
 - Não criar decisão nova no plano: decisão vai para a spec (D-nn), que é a fonte de verdade.
 - Não incluir tarefa "refatorar tudo" nem melhoria que a spec não pede.
 - Não citar arquivo ou método sem ter conferido que existe.

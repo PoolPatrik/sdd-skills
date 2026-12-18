@@ -39,9 +39,10 @@ O `CLAUDE.md` tem autoridade sobre a spec e o plano. Conflito com ele é CRÍTIC
    - **G. Estado atual:** o "Estado atual" da spec descreve algo que o código de `origin/master` não faz mais ou nunca fez (confira os arquivos e métodos citados).
    - **H. Prova do teste:** para cada RF cujo teste já existe, o teste falha quando a regra é violada? Compare as colunas e os valores que ele confere com o que o RF promete. Teste que só confere valores que já saíam certos antes da correção não prova nada: compare com o comportamento de `origin/master` lendo o código antigo. Não rode o teste: se o código antigo não bastar para concluir, registre "H não conclusivo: precisa rodar o teste contra `origin/master`" no relatório, e quem decide rodar é o usuário. Registre como ALTO o RF cujo teste passa sem a correção.
    - **I. Critério sem valor:** requisito cujo critério nomeia um comportamento ("o banco consome primeiro a última faixa") mas não traz entrada e saída esperadas, nem teste que as fixe. Recomende abrir um P-nn com o responsável, em vez de inventar os valores.
+   - **J. Precedente:** tarefa sem **Segue**; Segue que aponta para arquivo ou método que não existe em `origin/master` (confira com `git grep`) ou que é legado; "sem precedente" sem D-nn aprovado na spec; comportamento novo da spec sem precedente citado no "Estado atual" nem D-nn ou P-nn. Registre como ALTO.
 4. **Severidade:**
    - **CRÍTICO:** viola regra do `CLAUDE.md`, requisito essencial sem tarefa, plano que contradiz decisão da spec.
-   - **ALTO:** requisito conflitante ou duplicado, critério que não vira teste, referência a código que não existe, P-nn bloqueante fora de "Antes de começar".
+   - **ALTO:** requisito conflitante ou duplicado, critério que não vira teste, referência a código que não existe, P-nn bloqueante fora de "Antes de começar", padrão sem precedente que a spec não decidiu.
    - **MÉDIO:** deriva de terminologia, requisito não funcional sem tarefa, caso de borda mal especificado.
    - **BAIXO:** redação e redundância que não afetam a execução.
 5. **Relatório** (limite de 50 achados, o resto em um resumo):

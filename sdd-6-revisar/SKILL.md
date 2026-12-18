@@ -27,6 +27,7 @@ Roda sozinha (`/sdd-6-revisar <issue> [branch]`) na conversa em que for chamada.
 1. **Comparar código e spec sem o histórico.** Compare o código com a spec usando só a spec, as regras e o diff. Produza uma linha por requisito (atende, atende com cobertura parcial, não atende), com arquivo e linha de evidência, mais os defeitos encontrados. O objetivo é uma leitura que não parta do que o implementador achou que fez.
 2. **Conferir cada achado no código.** Descarte o que não se confirma. Não repasse achado sem arquivo e linha.
 3. **Aplicar as regras** de revisão do projeto ao diff, sem repetir o que o passo anterior já reportou. Regras marcadas como processo não são achado de código.
+   - **Precedente.** Para cada padrão novo do diff (rota, campo, forma de gravar, componente, texto), procure com `git grep` em `origin/master` se o sistema já faz algo equivalente. Sem equivalente e sem D-nn na spec que o aprove, é defeito: diga o padrão existente mais próximo que deveria ter sido seguido. Código legado não conta como precedente.
 4. **Comentários.** Ao apontar comentário fora do padrão do `CLAUDE.md` global (histórico, referência a issue, valor medido, forma contrastiva, ponteiro para documento), liste todas as ocorrências do diff, não só exemplos, e confira com grep antes de dar como resolvido.
 5. **Escrever `revisao.md`** neste formato:
 
